@@ -1,5 +1,12 @@
 ---
+# Installed from git at fixed commits rather than through Ansible Galaxy.
+# v3.1.9
 - name: andrewrothstein.cfssl
-  version: v3.1.7
+  src: https://github.com/andrewrothstein/ansible-cfssl.git
+  scm: git
+  version: 52f80094be97457bbde8c1ffd46d68b6bc6b90dd
+# v1.3.0
 - name: andrewrothstein.openssl
-  version: v1.2.1
+  src: https://github.com/andrewrothstein/ansible-openssl.git
+  scm: git
+  version: 8a36bba8269acf583a9574a5d172883119a55ad6
