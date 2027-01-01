@@ -2,9 +2,15 @@
 - name: Installing andrewrothstein.cfssl
   ansible.builtin.include_role:
     name: andrewrothstein.cfssl
-- name: Installing andrwerothstein.openssl
+- name: Installing andrewrothstein.openssl
   ansible.builtin.include_role:
     name: andrewrothstein.openssl
+- name: Installing bash for the pipelines below
+  become: true
+  become_user: root
+  ansible.builtin.package:
+    name: bash
+    state: present
 - name: Creating {{ pki_dir }}
   ansible.builtin.file:
     path: '{{ pki_dir }}'
@@ -38,6 +44,7 @@
     set -e
     cfssl genkey cacsr.json | cfssljson -bare ca
   args:
+    executable: /bin/bash
     chdir: '{{ pki_dir }}'
     creates: '{{ pki_ca_csr }}'
 
@@ -48,6 +55,7 @@
     set -e
     cfssl genkey -initca cacsr.json | cfssljson -bare ca
   args:
+    executable: /bin/bash
     chdir: '{{ pki_dir }}'
     creates: '{{ pki_ca_pem }}'
 
@@ -86,6 +94,7 @@
     {{ item.cname }}.json \
       | cfssljson -bare {{ item.cname }}
   args:
+    executable: /bin/bash
     chdir: '{{ pki_dir }}'
     creates: '{{ pki_dir }}/{{ item.cname }}.pem'
 
